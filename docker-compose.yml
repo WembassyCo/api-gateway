@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  gateway:
+    build: .
+    ports:
+      - "8025:8000"
+    environment:
+      - LINKEDIN_SERVICE=${LINKEDIN_SERVICE}
+      - MAUTIC_SERVICE=${MAUTIC_SERVICE}
+      - FRESHBOOKS_SERVICE=${FRESHBOOKS_SERVICE}
+    restart: unless-stopped
